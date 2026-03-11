@@ -1,0 +1,33 @@
+<!-- Visually hidden accessible data table for screen readers -->
+<div class="sr-only">
+  <table class="allocation-table">
+    <caption>
+      Asset allocation breakdown for portfolio {{ snapshot.portfolioId }},
+      valued on {{ snapshot.valuationDate }}.
+      Total value: {{ formatValue(snapshot.totalValue) }}.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Asset Class</th>
+        <th scope="col">Value ({{ snapshot.baseCurrency }})</th>
+        <th scope="col">Percentage</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (segment of snapshot.segments; track segment.assetClass) {
+        <tr>
+          <td>{{ segment.assetClass }}</td>
+          <td>{{ formatValue(segment.value) }}</td>
+          <td>{{ formatPercentage(segment.percentage) }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">Total</th>
+        <td>{{ formatValue(snapshot.totalValue) }}</td>
+        <td>100.00%</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

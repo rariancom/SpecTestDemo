@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.error-icon {
+  color: var(--color-error, #e02424);
+}
+
+.error-message {
+  color: var(--color-text-primary, #111928);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 320px;
+}
+
+.retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  background-color: var(--color-error, #e02424);
+  color: #fff;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, outline-offset 0.1s;
+
+  &:hover {
+    background-color: var(--color-error-dark, #c81e1e);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus-ring, #1a56db);
+    outline-offset: 3px;
+    background-color: var(--color-error-dark, #c81e1e);
+  }
+
+  &:active {
+    background-color: var(--color-error-darkest, #9b1c1c);
+  }
+}

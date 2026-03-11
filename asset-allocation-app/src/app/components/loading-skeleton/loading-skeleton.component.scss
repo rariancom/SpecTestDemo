@@ -1,0 +1,85 @@
+@use 'sass:math';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -600px 0;
+  }
+  100% {
+    background-position: 600px 0;
+  }
+}
+
+%shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-skeleton-base, #e2e8f0) 25%,
+    var(--color-skeleton-highlight, #f8fafc) 50%,
+    var(--color-skeleton-base, #e2e8f0) 75%
+  );
+  background-size: 1200px 100%;
+  animation: shimmer 1.6s infinite linear;
+  border-radius: 4px;
+}
+
+.skeleton-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.skeleton-chart {
+  @extend %shimmer;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+}
+
+.skeleton-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+.skeleton-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.skeleton-swatch {
+  @extend %shimmer;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.skeleton-text {
+  @extend %shimmer;
+  height: 14px;
+
+  &--short  { width: 60px; }
+  &--medium { width: 110px; }
+  &--wide   { width: 160px; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
