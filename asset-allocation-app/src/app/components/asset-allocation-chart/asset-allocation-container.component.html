@@ -1,0 +1,23 @@
+<div class="allocation-card">
+  <h2 class="allocation-card__title">Asset Allocation</h2>
+
+  @switch (viewState) {
+    @case ('loading') {
+      <app-loading-skeleton />
+    }
+    @case ('error') {
+      <app-error-state
+        [message]="errorMessage"
+        (retry)="loadData()"
+      />
+    }
+    @case ('data') {
+      @if (snapshot) {
+        <!-- Accessible table (visually hidden, for screen readers) -->
+        <app-allocation-table [snapshot]="snapshot" />
+        <!-- Visual donut chart -->
+        <app-asset-allocation-chart [snapshot]="snapshot" />
+      }
+    }
+  }
+</div>

@@ -1,0 +1,125 @@
+/* =====================================================================
+   Global styles – Asset Allocation App
+   ===================================================================== */
+
+/* ── CSS Custom Properties ─────────────────────────────────────────── */
+:root {
+  /* Brand / accent */
+  --color-primary:       #1a56db;
+  --color-primary-dark:  #1342b0;
+
+  /* Semantic */
+  --color-error:         #e02424;
+  --color-error-dark:    #c81e1e;
+  --color-error-darkest: #9b1c1c;
+  --color-warning:       #d97706;
+  --color-success:       #057a55;
+
+  /* Text */
+  --color-text-primary:  #111928;
+  --color-text-secondary:#374151;
+  --color-text-muted:    #6b7280;
+
+  /* Backgrounds */
+  --color-bg-page:       #f9fafb;
+  --color-bg-card:       #ffffff;
+  --color-bg-border:     #e5e7eb;
+
+  /* Skeleton shimmer */
+  --color-skeleton-base:      #e2e8f0;
+  --color-skeleton-highlight: #f8fafc;
+
+  /* Focus ring – WCAG 2.1 AA */
+  --color-focus-ring:    #1a56db;
+
+  /* Type scale */
+  --font-family-base:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                         Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base:      1rem;
+  --line-height-base:    1.5;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ── Accessible focus styles (WCAG 2.1 AA) ─────────────────────────── */
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+/* Remove default focus ring where :focus-visible is used instead */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Utility: visually-hidden ───────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── App layout ─────────────────────────────────────────────────────── */
+.app-main {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+}
+
+/* ── Allocation card ─────────────────────────────────────────────────  */
+.allocation-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-bg-border);
+  border-radius: 12px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 1.5rem;
+  }
+}
